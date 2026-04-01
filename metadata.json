@@ -1,0 +1,5 @@
+{
+  "name": "Ile-Ife Language Learning",
+  "description": "Master Yoruba vocabulary with interactive flashcards and quizzes.",
+  "requestFramePermissions": ["microphone"]
+}

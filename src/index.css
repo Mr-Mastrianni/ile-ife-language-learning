@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-display: "Playfair Display", serif;
+
+  /* Yemaya Ocean Theme Colors */
+  --color-yemaya-deep: #003B5C;
+  --color-yemaya-ocean: #0066A6;
+  --color-yemaya-wave: #4A90B8;
+  --color-yemaya-foam: #87CEEB;
+  --color-yemaya-spray: #B8E0F0;
+  --color-yemaya-pearl: #F0F8FF;
+  --color-yemaya-white: #FFFFFF;
+  --color-yemaya-silver: #C0C0C0;
+  --color-yemaya-sand: #F5E6D3;
+  --color-yemaya-coral: #FF7F7F;
+  --color-yemaya-shell: #FFF5EE;
+  
+  /* Legacy color aliases for compatibility */
+  --color-royal-gold: #B8E0F0;
+  --color-royal-red: #0066A6;
+  --color-royal-blue: #003B5C;
+  --color-yoruba-earth: #2C5F7C;
+  --color-yoruba-cream: #F0F8FF;
+}
+
+@layer base {
+  body {
+    @apply bg-yemaya-pearl text-yemaya-deep font-sans;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Yemaya Ocean Gradient Backgrounds */
+.yemaya-gradient {
+  background: linear-gradient(180deg, #003B5C 0%, #0066A6 50%, #4A90B8 100%);
+}
+
+.yemaya-gradient-deep {
+  background: linear-gradient(135deg, #002a42 0%, #003B5C 50%, #0066A6 100%);
+}
+
+.yemaya-gradient-surface {
+  background: linear-gradient(180deg, #0066A6 0%, #4A90B8 50%, #87CEEB 100%);
+}
+
+/* Wave Animation */
+.ocean-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C200,90 400,30 600,60 C800,90 1000,30 1200,60 L1200,120 L0,120 Z' fill='%234A90B8' opacity='0.3'/%3E%3C/svg%3E") repeat-x;
+  animation: wave 8s ease-in-out infinite;
+}
+
+.ocean-wave:nth-child(2) {
+  animation-delay: -2s;
+  opacity: 0.5;
+}
+
+.ocean-wave:nth-child(3) {
+  animation-delay: -4s;
+  opacity: 0.7;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-25%) translateY(-10px); }
+}
+
+/* Bubble Animation */
+.bubble {
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(135, 206, 235, 0.4));
+  border-radius: 50%;
+  animation: float-up 6s ease-in infinite;
+  pointer-events: none;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Foam Text Effect */
+.foam-text {
+  background: linear-gradient(180deg, #FFFFFF 0%, #B8E0F0 50%, #87CEEB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(135, 206, 235, 0.3);
+}
+
+/* Shell Pattern Background */
+.yemaya-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(184, 224, 240, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(135, 206, 235, 0.05) 0%, transparent 30%);
+}
+
+/* Pearl/Cowrie Shell Effect */
+.pearl-button {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F0F8FF 50%, #E6F3F8 100%);
+  box-shadow: 
+    0 4px 15px rgba(0, 59, 92, 0.15),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(0, 59, 92, 0.1);
+  border: 1px solid rgba(184, 224, 240, 0.5);
+}
+
+.pearl-button:hover {
+  background: linear-gradient(145deg, #FFFFFF 0%, #E6F3F8 50%, #D6EBF5 100%);
+  box-shadow: 
+    0 6px 20px rgba(0, 59, 92, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(0, 59, 92, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Ocean Card Effect */
+.ocean-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.95) 100%);
+  border: 1px solid rgba(135, 206, 235, 0.3);
+  box-shadow: 
+    0 4px 20px rgba(0, 59, 92, 0.08),
+    0 1px 3px rgba(0, 59, 92, 0.05);
+}
+
+.ocean-card:hover {
+  box-shadow: 
+    0 8px 30px rgba(0, 59, 92, 0.12),
+    0 2px 8px rgba(0, 59, 92, 0.08);
+  border-color: rgba(135, 206, 235, 0.5);
+}
+
+/* Tide Animation for Cards */
+@keyframes tide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.tide-hover:hover {
+  animation: tide 2s ease-in-out infinite;
+}
+
+/* Ripple Effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(135, 206, 235, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Glowing Text */
+.glow-text {
+  text-shadow: 
+    0 0 10px rgba(135, 206, 235, 0.5),
+    0 0 20px rgba(135, 206, 235, 0.3),
+    0 0 30px rgba(135, 206, 235, 0.2);
+}
+
+/* Silver Accent */
+.silver-accent {
+  background: linear-gradient(90deg, transparent 0%, rgba(192, 192, 192, 0.3) 50%, transparent 100%);
+}
+
+/* Responsive wave heights */
+@media (max-width: 768px) {
+  .ocean-wave {
+    height: 60px;
+  }
+}
+
+/* Legacy class aliases */
+.royal-gradient {
+  background: linear-gradient(180deg, #003B5C 0%, #0066A6 50%, #4A90B8 100%);
+}
+
+.gold-text {
+  color: #B8E0F0;
+}
+
+.yoruba-pattern {
+  background-image: radial-gradient(#B8E0F0 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+}
+
+.markdown-body {
+  @apply max-w-none space-y-4;
+}
+
+.markdown-body h1 {
+  @apply text-3xl font-serif font-bold text-yemaya-ocean mt-6 mb-4;
+}
+
+.markdown-body h2 {
+  @apply text-2xl font-serif font-bold text-yemaya-ocean mt-4 mb-2;
+}
+
+.markdown-body p {
+  @apply text-yemaya-deep leading-relaxed mb-4;
+}
+
+.markdown-body ul {
+  @apply list-disc list-inside space-y-2 mb-4;
+}
+
+.markdown-body strong {
+  @apply font-bold text-yemaya-ocean;
+}
